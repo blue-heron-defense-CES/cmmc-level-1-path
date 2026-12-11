@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Your path to CMMC Level 1</title>
+<style>
+  :root { --navy-deep: #0f1923; --navy: #1a2332; --gold: #f5b74a; --muted: #b9c3d4; }
+  * { box-sizing: border-box; }
+  html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--navy-deep); color: #e8ecf2; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  header { max-width: 1200px; margin: 0 auto; padding: 28px 20px 8px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+  .kicker { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; margin: 0; }
+  h1 { font-size: clamp(22px, 3vw, 30px); margin: 4px 0 0; font-weight: 800; }
+  .hint { color: var(--muted); font-size: 14px; margin: 0; }
+  main { max-width: 1200px; margin: 0 auto; padding: 12px 20px 48px; }
+  figure { margin: 0 0 28px; scroll-snap-align: start; scroll-margin-top: 16px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(245, 183, 74, 0.15); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32); background: var(--navy); }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; display: flex; justify-content: space-between; gap: 12px; }
+  footer { max-width: 1200px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <p class="kicker">Blue Heron Defense</p>
+    <h1>Your path to CMMC Level 1</h1>
+  </div>
+  <p class="hint">Draft for discussion · 10 slides · scroll, or use the arrow keys</p>
+</header>
+<main id="deck">
+  <figure id="s1"><img src="slides/slide-01.png" width="1600" height="900" alt="Slide 1. Your path to CMMC Level 1: what we will do, why, and what we need from you."><figcaption><span>Title</span><span>1 / 10</span></figcaption></figure>
+  <figure id="s2"><img src="slides/slide-02.png" width="1600" height="900" loading="lazy" alt="Slide 2. The plan on one page: stand up, configure and prove, affirm. About six weeks and about ten hours of your time."><figcaption><span>The plan on one page</span><span>2 / 10</span></figcaption></figure>
+  <figure id="s3"><img src="slides/slide-03.png" width="1600" height="900" loading="lazy" alt="Slide 3. Why we do it this way: five choices, each with its reason."><figcaption><span>Why we do it this way</span><span>3 / 10</span></figcaption></figure>
+  <figure id="s4"><img src="slides/slide-04.png" width="1600" height="900" loading="lazy" alt="Slide 4. How CES does it: understand, configure, prove, keep it current."><figcaption><span>How CES does it</span><span>4 / 10</span></figcaption></figure>
+  <figure id="s5"><img src="slides/slide-05.png" width="1600" height="900" loading="lazy" alt="Slide 5. The steps: six weeks to Level 1, week by week."><figcaption><span>The steps: six weeks to Level 1</span><span>5 / 10</span></figcaption></figure>
+  <figure id="s6"><img src="slides/slide-06.png" width="1600" height="900" loading="lazy" alt="Slide 6. What we need from you: before kickoff, your decisions, and during the six weeks."><figcaption><span>What we need from you</span><span>6 / 10</span></figcaption></figure>
+  <figure id="s7"><img src="slides/slide-07.png" width="1600" height="900" loading="lazy" alt="Slide 7. After Level 1: stay current each year, and be ready for Level 2."><figcaption><span>After Level 1</span><span>7 / 10</span></figcaption></figure>
+  <figure id="s8"><img src="slides/slide-08.png" width="1600" height="900" loading="lazy" alt="Slide 8. What it costs: monthly running cost and cost over three years."><figcaption><span>What it costs</span><span>8 / 10</span></figcaption></figure>
+  <figure id="s9"><img src="slides/slide-09.png" width="1600" height="900" loading="lazy" alt="Slide 9. Next steps: four things to start this week."><figcaption><span>Next steps</span><span>9 / 10</span></figcaption></figure>
+  <figure id="s10"><img src="slides/slide-10.png" width="1600" height="900" loading="lazy" alt="Slide 10. Appendix: three questions for the prime contractor, for phone or email."><figcaption><span>Appendix</span><span>10 / 10</span></figcaption></figure>
+</main>
+<footer>Blue Heron Defense · Draft for discussion · Facts as of Dec 10, 2026</footer>
+<script>
+  // Arrow keys, Page Up/Down and space move one slide at a time.
+  (function () {
+    var slides = Array.prototype.slice.call(document.querySelectorAll("figure"));
+    function current() {
+      var best = 0, dist = Infinity;
+      slides.forEach(function (f, i) { var d = Math.abs(f.getBoundingClientRect().top - 16); if (d < dist) { dist = d; best = i; } });
+      return best;
+    }
+    document.addEventListener("keydown", function (e) {
+      var step = (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") ? 1
+               : (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      var i = Math.max(0, Math.min(slides.length - 1, current() + step));
+      slides[i].scrollIntoView();
+    });
+  })();
+</script>
+</body>
+</html>
